@@ -1,0 +1,48 @@
+# Configuración académica local para el microservicio Jira.
+# En producción, mover credenciales y secretos a un almacén seguro.
+
+server:
+  port: 8111
+
+spring:
+  application:
+    name: jira
+  datasource:
+    # SID proporcionado para el laboratorio. Verificarlo al iniciar Oracle.
+    url: jdbc:oracle:thin:@localhost:1521:xe
+    username: bamboNegocioCloud
+    password: bamboNegocioCloud
+    driver-class-name: oracle.jdbc.OracleDriver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/oracle
+  sql:
+    init:
+      mode: never
+
+security:
+  jwt:
+    # Debe coincidir con el secreto de firma configurado en Authentication.
+    secret: e4b7f9d2a13c4efb92d7c31ae8f04c9bd3e27fa649c8d1e0b57a23cf8b9e41ac
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka:eureka123@localhost:8106/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
